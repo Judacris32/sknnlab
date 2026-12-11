@@ -75,16 +75,19 @@ export function Footer() {
         </FooterCol>
       </div>
 
-      <div aria-hidden="true" className="container relative select-none overflow-hidden">
-        <p className="text-outline !text-center font-display text-[17vw] leading-[0.8] opacity-60 lg:text-[13rem]">SKNN LAB</p>
-      </div>
-
-      <div className="container relative flex flex-col items-center justify-between gap-4 border-t border-[#6D5240]/60 py-7 font-sans text-[0.8rem] text-sand/70 md:flex-row">
+      {/* md:pr-24 keeps the credit clear of the floating WhatsApp button */}
+      <div className="container relative flex flex-col items-center justify-between gap-4 border-t border-[#6D5240]/60 py-7 font-sans text-[0.8rem] text-sand/70 md:flex-row md:!pr-24">
         <p className="!text-center">© {year} {site.legalName}. All rights reserved.</p>
-        <div className="flex items-center gap-6">
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
           <Link href="/privacy" className="hover:text-cream">Privacy policy</Link>
           <a href={site.social.instagram.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-cream">
             {site.social.instagram.handle} <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
+          {/* Website credit. rel="noopener" (not noreferrer) so visits show up as referrals on the designer's site. */}
+          <a href={site.credit.url} target="_blank" rel="noopener" className="group inline-flex items-center gap-1.5 hover:text-cream">
+            {site.credit.label}{" "}
+            <span className="font-medium text-gold transition-colors group-hover:text-cream">{site.credit.name}</span>
+            <ArrowUpRight className="h-3.5 w-3.5 text-gold transition-colors group-hover:text-cream" />
           </a>
         </div>
       </div>

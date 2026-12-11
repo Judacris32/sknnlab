@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/config/site";
 import { categories } from "@/data/treatments";
-import { products } from "@/data/products";
+import { products, shopOpen } from "@/data/products";
 import { posts } from "@/data/posts";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -12,9 +12,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/treatments",
     ...categories.map((c) => `/treatments/${c.slug}`),
     "/shop",
-    ...products.map((p) => `/shop/${p.slug}`),
-    "/blog",
-    ...posts.map((p) => `/blog/${p.slug}`),
+    ...(shopOpen ? products.map((p) => `/shop/${p.slug}`) : []),
+    // The blog joins the sitemap once it has articles.
+    ...(posts.length ? ["/blog", ...posts.map((p) => `/blog/${p.slug}`)] : []),
     "/contact",
     "/book",
     "/privacy",

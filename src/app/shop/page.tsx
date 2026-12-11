@@ -64,13 +64,14 @@ export default function ShopPage() {
             <p className="eyebrow">Coming soon</p>
             <h2 className="mt-4 text-[2.2rem] leading-tight md:text-[2.8rem]">Our skincare shop opens soon</h2>
             <p className="mx-auto mt-4 max-w-xl !text-center [hyphens:manual]">
-              Here&apos;s a preview of the range we&apos;re preparing. Until it launches, ask us on WhatsApp what we recommend for your skin, or book a consultation for a routine made for you.
+              We&apos;re preparing a range of clinic-approved skincare. Until it launches, ask us on WhatsApp what we recommend for your skin, or book a consultation for a routine made for you.
             </p>
           </Reveal>
         </div>
       </section>
       )}
 
+      {shopOpen && (
       <section className="section">
         <div className="container">
           <SectionHeader
@@ -83,6 +84,7 @@ export default function ShopPage() {
           </div>
         </div>
       </section>
+      )}
 
     </>
   );

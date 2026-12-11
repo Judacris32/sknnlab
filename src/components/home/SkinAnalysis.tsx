@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
 import { Parallax } from "@/components/motion/Parallax";
 import { SplitWords } from "@/components/motion/SplitWords";
+import { getTreatment } from "@/data/treatments";
+import { formatPrice } from "@/lib/utils";
 
 /** The four photos follow the order of a real skin analysis. */
 const steps = [
@@ -33,10 +35,11 @@ const steps = [
   },
 ];
 
-const promises = [
-  "Technology that sees what the eye can't",
-  "Every result explained in plain words",
-  "A plan built on what your skin actually needs",
+/** Ways to start, with prices from the treatment menu. */
+const ways = [
+  { label: "In clinic", slug: "consultation" },
+  { label: "Online", slug: "virtual-consultation" },
+  { label: "Face analysis", slug: "skin-analysis" },
 ];
 
 function Photo({ step, index, offset }: { step: (typeof steps)[number]; index: number; offset: number }) {
@@ -59,7 +62,7 @@ function Photo({ step, index, offset }: { step: (typeof steps)[number]; index: n
   );
 }
 
-/** "Inside a SKNN LAB skin analysis": shows how the clinic works, to build trust before booking. */
+/** "Not sure where to start?": how a skin analysis works, with consultation prices, to build trust before booking. */
 export function SkinAnalysis() {
   return (
     <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
@@ -78,7 +81,7 @@ export function SkinAnalysis() {
       {/* Text */}
       <div className="order-1 lg:order-2 lg:col-span-5">
         <Reveal y={12}>
-          <p className="eyebrow !text-left">Our process</p>
+          <p className="eyebrow !text-left">Not sure where to start?</p>
         </Reveal>
         <h2 className="mt-5 text-[2.8rem] leading-[1.02] sm:text-6xl">
           <SplitWords text="Inside a SKNN LAB skin analysis" italicFrom={4} />
@@ -86,21 +89,26 @@ export function SkinAnalysis() {
         <Reveal delay={0.15}>
           <div className="mt-8 h-px w-16 bg-primary" />
           <p className="mt-8">
-            Before we recommend a single treatment, we take a close, careful look at your skin. We map it with a 3D skin analyser and a handheld scanner, then sit with you and explain every result, so you understand your skin as well as we do.
+            Start here. Before we recommend a single treatment, we take a close, careful look at your skin. We map it with a 3D skin analyser and a handheld scanner, then sit with you and explain every result, so you understand your skin as well as we do.
           </p>
-          <ul className="mt-8 space-y-3.5">
-            {promises.map((item) => (
-              <li key={item} className="flex gap-3 font-sans text-[0.98rem] leading-relaxed text-ink">
-                <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary text-on-primary">
-                  <Check className="h-3.5 w-3.5" />
-                </span>
-                {item}
-              </li>
+          <dl className="mt-9 grid grid-cols-3 gap-4 border-y border-line py-6">
+            {ways.map((w) => (
+              <div key={w.slug}>
+                <dt className="font-sans text-[0.68rem] uppercase tracking-[0.22em] text-eyebrow">{w.label}</dt>
+                <dd className="mt-2 font-display text-[1.35rem] leading-tight text-ink md:text-[1.6rem]">
+                  {formatPrice(getTreatment(w.slug)?.price ?? null)}
+                </dd>
+              </div>
             ))}
-          </ul>
-          <Link href="/book?treatment=skin-analysis" className="btn btn-primary mt-10">
-            Book a face analysis <ArrowRight className="arrow h-4 w-4" />
-          </Link>
+          </dl>
+          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <Link href="/book?treatment=consultation" className="btn btn-primary">
+              Book a consultation <ArrowRight className="arrow h-4 w-4" />
+            </Link>
+            <Link href="/treatments/consultation" className="link-underline">
+              What to expect <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
         </Reveal>
       </div>
     </div>

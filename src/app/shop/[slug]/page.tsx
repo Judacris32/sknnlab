@@ -14,7 +14,8 @@ import { formatPrice, whatsappLink } from "@/lib/utils";
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return products.map((p) => ({ slug: p.slug }));
+  // While the shop is closed the placeholder products have no pages.
+  return shopOpen ? products.map((p) => ({ slug: p.slug })) : [];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ProductPage({ params }: Props) {
   const { slug } = await params;
   const p = getProduct(slug);
-  if (!p) notFound();
+  if (!p || !shopOpen) notFound();
   const related = products.filter((x) => x.slug !== p.slug).slice(0, 4);
   const orderMessage = shopOpen
     ? `Hello SKNN LAB, I'd like to order the ${p.name} (${p.size}, ${formatPrice(p.price)}).`

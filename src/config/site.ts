@@ -49,6 +49,8 @@ export const site = {
   social: {
     instagram: { handle: "@sknnlabaesthetic", url: "https://www.instagram.com/sknnlabaesthetic/" },
   },
+  /** Website credit shown in the footer. */
+  credit: { label: "Designed & built by", name: "JayDev Stack", url: "https://jaydevstack.com" },
 } as const;
 
 export const nav = [
@@ -56,6 +58,7 @@ export const nav = [
   { label: "About", href: "/about" },
   { label: "Treatments", href: "/treatments" },
   { label: "Shop", href: "/shop" },
-  { label: "Blog", href: "/blog" },
+  // Blog is hidden until the first article is published. Add it back here then:
+  // { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ] as const;
