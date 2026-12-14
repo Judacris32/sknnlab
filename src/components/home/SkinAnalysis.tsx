@@ -7,31 +7,19 @@ import { SplitWords } from "@/components/motion/SplitWords";
 import { getTreatment } from "@/data/treatments";
 import { formatPrice } from "@/lib/utils";
 
-/** The four photos follow the order of a real skin analysis. */
+/** Two real photos: the consultation conversation, then the results being explained. */
 const steps = [
   {
-    src: "/images/clinic/analysis-scanner.jpg",
-    alt: "A client's skin being mapped by a 3D skin analyser",
-    pos: "50% 40%",
-    caption: "Scan",
-  },
-  {
-    src: "/images/clinic/analysis-handheld.jpg",
-    alt: "A SKNN LAB specialist examining a client's skin with a handheld scanner",
-    pos: "50% 45%",
-    caption: "Look closer",
+    src: "/images/clinic/consultation-chat.jpg",
+    alt: "A client talking through her skin concerns during a SKNN LAB consultation",
+    pos: "50% 55%",
+    caption: "Consult",
   },
   {
     src: "/images/clinic/analysis-results.jpg",
     alt: "A SKNN LAB specialist explaining scan results to a client",
     pos: "50% 35%",
     caption: "Explain",
-  },
-  {
-    src: "/images/clinic/analysis-consult.jpg",
-    alt: "A SKNN LAB specialist noting a client's concerns during a consultation",
-    pos: "50% 40%",
-    caption: "Plan",
   },
 ];
 
@@ -68,13 +56,9 @@ export function SkinAnalysis() {
     <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
       {/* Photos, in the order of the process */}
       <div className="order-2 grid grid-cols-2 gap-4 lg:order-1 lg:col-span-7">
-        <div className="space-y-4">
-          <Photo step={steps[0]} index={0} offset={20} />
-          <Photo step={steps[2]} index={2} offset={30} />
-        </div>
-        <div className="mt-14 space-y-4">
+        <Photo step={steps[0]} index={0} offset={20} />
+        <div className="mt-14">
           <Photo step={steps[1]} index={1} offset={40} />
-          <Photo step={steps[3]} index={3} offset={50} />
         </div>
       </div>
 

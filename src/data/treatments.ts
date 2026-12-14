@@ -62,6 +62,8 @@ export type Category = {
   heroPosition?: string;
   /** Image beside the intro on the category page (defaults to `image`). */
   detailImage?: string;
+  /** Focal point for detailImage (defaults to the centre). */
+  detailPosition?: string;
   /** Optional sub-headings that split a long menu, in display order. */
   groups?: MenuGroup[];
   details?: CategoryDetails;
@@ -124,7 +126,8 @@ export const categories: Category[] = [
     imagePosition: "50% 35%",
     heroImage: "/images/treatments/facial-mask.jpg",
     heroPosition: "50% 40%",
-    detailImage: "/images/treatments/high-frequency.jpg",
+    detailImage: "/images/treatments/facial-cleanse-hands.jpg",
+    detailPosition: "72% 50%",
     details: {
       about: [
         "Every facial at SKNN LAB has a purpose. Some deep-clean congested pores, some calm breakouts, others bring back hydration and glow. We use professional-grade products alongside clinic technology such as LED light, high-frequency and hydra therapy.",

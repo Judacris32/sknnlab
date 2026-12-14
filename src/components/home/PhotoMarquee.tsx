@@ -22,6 +22,7 @@ const treatmentsInAction: Photo[] = [
   { src: "/images/treatments/high-frequency.jpg", alt: "High-frequency therapy during a facial", pos: "50% 40%" },
   { src: "/images/founder/bridget-with-client.jpg", alt: "Bridget Oshomah with a client before a treatment", pos: "50% 50%", wide: true },
   { src: "/images/treatments/facial-mask.jpg", alt: "A client with a facial mask", pos: "50% 40%" },
+  { src: "/images/treatments/facial-cleanse.jpg", alt: "A client during a facial cleanse at SKNN LAB", pos: "50% 30%" },
   { src: "/images/clinic/analysis-results.jpg", alt: "Skin analysis results being explained", pos: "50% 35%", wide: true },
   { src: "/images/treatments/microneedling-pen.jpg", alt: "A microneedling pen", pos: "50% 50%" },
 ];

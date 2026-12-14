@@ -4,15 +4,13 @@ import { ArrowRight } from "lucide-react";
 import { HeroSlideshow } from "@/components/home/HeroSlideshow";
 import { TreatmentMarquee } from "@/components/home/TreatmentMarquee";
 import { ConcernExplorer } from "@/components/home/ConcernExplorer";
-import { CategoryGrid } from "@/components/home/CategoryGrid";
 import { SkinAnalysis } from "@/components/home/SkinAnalysis";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Accordion } from "@/components/ui/Accordion";
 import { Reveal } from "@/components/motion/Reveal";
-import { ScrollWords } from "@/components/motion/ScrollWords";
-import { Parallax } from "@/components/motion/Parallax";
 import { SplitWords } from "@/components/motion/SplitWords";
 import { generalFaqs } from "@/data/faqs";
+import { categories } from "@/data/treatments";
 import { site } from "@/config/site";
 
 const resultPairs = [
@@ -39,42 +37,92 @@ export default function HomePage() {
       <HeroSlideshow />
       <TreatmentMarquee />
 
-      {/* 1. Who we are: a statement that lights up as you read */}
-      <section className="section relative overflow-hidden bg-bg">
+      {/* 1. What would you like to change? (what we sell, first) */}
+      <section className="section bg-tone-2">
         <div className="container">
-          <Reveal y={12}>
-            <p className="eyebrow">Welcome to SKNN LAB</p>
-          </Reveal>
-          <ScrollWords
-            className="mx-auto mt-8 max-w-5xl !text-center font-display text-[2rem] leading-[1.25] text-ink [hyphens:manual] sm:text-[2.6rem] md:text-[3.3rem]"
-            text="We believe healthy skin is the foundation of confidence. Our qualified practitioners combine clinical treatments with genuine care, so every plan fits your skin, your life and your goals."
+          <SectionHeader
+            eyebrow="Start with your skin"
+            title="What would you like to change?"
+            subtitle="Choose the concern that sounds like you to see the treatments and prices for it."
           />
-          <div className="mx-auto mt-20 grid max-w-6xl items-end gap-6 md:grid-cols-12">
-            <Parallax offset={40} className="relative aspect-[4/5] overflow-hidden rounded-[2rem] md:col-span-4">
-              <Image src="/images/clinic/lounge.jpg" alt="The clinic lounge with the sign 'It's time for a skin reset'" fill sizes="(min-width: 768px) 30vw, 90vw" className="scale-110 object-cover" style={{ objectPosition: "35% 40%" }} />
-            </Parallax>
-            <Reveal className="md:col-span-4 md:pb-10" delay={0.1}>
-              <div className="text-center">
-                <p className="!text-center">
-                  From relaxing facials to advanced treatments for acne, ageing and pigmentation, we offer a complete range of care, using the latest technology and techniques.
-                </p>
-                <div className="mt-8 flex flex-col items-center gap-4">
-                  <Link href="/about" className="btn btn-secondary">Our story</Link>
-                  <Link href="/treatments" className="link-underline">Full menu and prices <ArrowRight className="h-3.5 w-3.5" /></Link>
-                </div>
-              </div>
-            </Reveal>
-            <Parallax offset={70} className="relative aspect-[4/5] overflow-hidden rounded-[2rem] rounded-tr-[8rem] md:col-span-4">
-              <Image src="/images/clinic/treatment-suite.jpg" alt="A calm SKNN LAB treatment suite with a neon “It’s glow time” sign" fill sizes="(min-width: 768px) 30vw, 90vw" className="scale-110 object-cover" style={{ objectPosition: "55% 45%" }} />
-            </Parallax>
+          <div className="mt-16">
+            <ConcernExplorer />
+          </div>
+
+          {/* A slim way into the full menu, in place of the large category cards */}
+          <Reveal y={16}>
+            <div className="mx-auto mt-16 max-w-5xl text-center">
+              <p className="!text-center font-sans text-[0.72rem] font-medium uppercase tracking-[0.22em] text-eyebrow">Or browse by treatment</p>
+              <ul className="mt-5 flex flex-wrap justify-center gap-2.5">
+                {categories.map((c) => (
+                  <li key={c.slug}>
+                    <Link
+                      href={`/treatments/${c.slug}`}
+                      className="inline-flex rounded-full border border-line bg-bg/60 px-4 py-2 font-sans text-[0.88rem] text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-bg"
+                    >
+                      {c.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <Link href="/treatments" className="link-underline mt-7">
+                Full menu and prices <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 2. Start here: how a skin analysis works, with consultation prices */}
+      <section className="section overflow-hidden bg-tone">
+        <div className="container">
+          <SkinAnalysis />
+        </div>
+      </section>
+
+      {/* 3. Results */}
+      <section className="section bg-bg">
+        <div className="container">
+          <SectionHeader
+            eyebrow="Client results"
+            title="Real skin, real progress"
+            subtitle="The same client, photographed from each side before and after her treatment plan at SKNN LAB."
+          />
+          {/* One compact row: right side before/after, then left side before/after */}
+          <div className="mx-auto mt-14 grid max-w-6xl grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
+            {resultPairs.flatMap((pair, pi) =>
+              pair.images.map((r, i) => (
+                <Reveal key={r.src} delay={(pi * 2 + i) * 0.08} as="figure" className="group">
+                  {/* Full original framing: each photo carries its own BEFORE / AFTER label */}
+                  <div className="relative aspect-[1200/846] overflow-hidden rounded-[1rem] shadow-soft md:rounded-[1.25rem]">
+                    <Image
+                      src={r.src}
+                      alt={`Client's skin ${r.label.toLowerCase()} treatment, ${pair.side.toLowerCase()}`}
+                      fill
+                      sizes="(min-width: 768px) 25vw, 50vw"
+                      className="object-cover transition-transform duration-1000 ease-lux group-hover:scale-105"
+                    />
+                  </div>
+                  <figcaption className="mt-2.5 !text-center font-sans text-xs text-text">{pair.side}</figcaption>
+                </Reveal>
+              )),
+            )}
+          </div>
+          <p className="mx-auto mt-10 max-w-lg !text-center font-sans text-sm text-text/80 [hyphens:manual]">
+            Shared with our client&apos;s permission. Results vary from person to person, depending on skin type, concern and aftercare.
+          </p>
+          <div className="mt-8 text-center">
+            <Link href="/treatments" className="btn btn-primary">
+              Explore treatments <ArrowRight className="arrow h-4 w-4" />
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* 2. Founder (placed early to build trust) */}
+      {/* 4. Founder: trust, right after the proof and before the questions */}
       <section className="section overflow-hidden bg-tone">
         <div className="container grid items-center gap-16 lg:grid-cols-12 lg:gap-20">
-          <Reveal className="relative mx-auto w-full max-w-md lg:col-span-5">
+          <Reveal className="relative mx-auto w-full max-w-[17rem] sm:max-w-md lg:col-span-5">
             <div className="absolute -inset-4 -z-10 rounded-[2.75rem] border border-primary/40" aria-hidden="true" />
             <div className="relative aspect-[1451/2330] overflow-hidden rounded-[2.25rem]">
               <Image
@@ -114,91 +162,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. What would you like to change? */}
-      <section className="section bg-tone-2">
-        <div className="container">
-          <SectionHeader
-            eyebrow="Start with your skin"
-            title="What would you like to change?"
-            subtitle="Find the concern that sounds like you, see the treatments we recommend for it, and book in one tap."
-          />
-          <div className="mt-16">
-            <ConcernExplorer />
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Treatment categories */}
-      <section className="section">
-        <div className="container">
-          <SectionHeader
-            eyebrow="Our treatments"
-            title="Five ways we care for your skin"
-            subtitle="Every treatment is performed by trained practitioners using professional-grade products and clinic technology."
-          />
-          <div className="mt-16">
-            <CategoryGrid />
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Start here: how a skin analysis works, with consultation prices */}
-      <section className="section overflow-hidden bg-tone">
-        <div className="container">
-          <SkinAnalysis />
-        </div>
-      </section>
-
-      {/* 6. Results */}
-      <section className="section bg-bg">
-        <div className="container">
-          <SectionHeader
-            eyebrow="Client results"
-            title="Real skin, real progress"
-            subtitle="The same client, photographed from each side before and after her treatment plan at SKNN LAB."
-          />
-          <div className="mx-auto mt-16 max-w-6xl space-y-10 md:space-y-14">
-            {resultPairs.map((pair, pi) => (
-              <div key={pair.side}>
-                <Reveal y={12}>
-                  <p className="mb-5 !text-center font-sans text-sm font-medium text-eyebrow">{pair.side}</p>
-                </Reveal>
-                <div className="relative grid gap-4 sm:grid-cols-2 md:gap-6">
-                  {pair.images.map((r, i) => (
-                    <Reveal key={r.src} delay={pi * 0.05 + i * 0.12} as="figure" className="group">
-                      <div className="relative aspect-[1200/846] overflow-hidden rounded-[1.75rem] shadow-soft">
-                        <Image
-                          src={r.src}
-                          alt={`Client's skin ${r.label.toLowerCase()} treatment, ${pair.side.toLowerCase()}`}
-                          fill
-                          sizes="(min-width: 1024px) 36rem, (min-width: 640px) 50vw, 95vw"
-                          className="object-cover transition-transform duration-1000 ease-lux group-hover:scale-105"
-                        />
-                      </div>
-                    </Reveal>
-                  ))}
-                  <span
-                    aria-hidden="true"
-                    className="absolute left-1/2 top-1/2 hidden h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-4 border-bg bg-primary font-sans text-lg text-on-primary shadow-soft sm:grid"
-                  >
-                    →
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-          <p className="mx-auto mt-12 max-w-lg !text-center font-sans text-sm text-text/80 [hyphens:manual]">
-            Shared with our client&apos;s permission. Results vary from person to person, depending on skin type, concern and aftercare.
-          </p>
-          <div className="mt-8 text-center">
-            <Link href="/treatments" className="btn btn-primary">
-              Explore treatments <ArrowRight className="arrow h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. FAQ */}
+      {/* 5. FAQ */}
       <section className="section bg-tone-2">
         <div className="container">
           <SectionHeader
